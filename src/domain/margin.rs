@@ -113,7 +113,7 @@ pub fn margin_frame(risk: &RiskFrame, inputs: &MarginInputs) -> Result<MarginFra
     let borrowed = (notional - cash_used).max(0.0);
 
     let margin_call_price =
-        (borrowed > 0.0 && shares > 0).then(|| borrowed / (shares as f64 * (1.0 - maintenance)));
+        (borrowed > 0.0 && shares > 0).then_some(borrowed / (shares as f64 * (1.0 - maintenance)));
     let mc_distance_pct = margin_call_price.map(|mc| (risk.entry - mc) / risk.entry * 100.0);
     let mc_distance_atr = margin_call_price.map(|mc| (risk.entry - mc) / risk.atr);
 

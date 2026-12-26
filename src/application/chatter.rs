@@ -135,8 +135,8 @@ async fn tape_for(
     match market.snapshot(&parsed).await {
         Ok(snap) => {
             let change = (snap.previous_close > 0.0)
-                .then(|| (snap.last_price - snap.previous_close) / snap.previous_close * 100.0);
-            let rvol = (snap.avg_volume > 0).then(|| snap.volume as f64 / snap.avg_volume as f64);
+                .then_some((snap.last_price - snap.previous_close) / snap.previous_close * 100.0);
+            let rvol = (snap.avg_volume > 0).then_some(snap.volume as f64 / snap.avg_volume as f64);
             (change, rvol)
         }
         Err(_) => (None, None),
